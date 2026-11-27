@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Parâmetros Operacionais e Desempenho</title>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="../index.html" class="logo">
+             Redes Industriais
+        </a>
+
+        <div class="nav-links">
+            <a href="../index.html">Principal</a>
+            <a href="./estrutura.html">Estrutura e Cabeamento</a>
+            <a href="./interface.html">Interface Elétrica</a>
+            <a href="./protocolo.html">Protocolo de Enlace</a>
+            <a href="./parametros.html">Parâmetros Operacionais</a>
+        </div>
+    </nav>
+</header>
+
+<h1>Parâmetros Operacionais e Desempenho</h1><br><br>
+    <main>
+        <section>
+            <h2>Faixas de velocidade</h2>
+            <p>As redes industriais cobrem uma faixa enorme de velocidades. O HART trabalha com cerca de 1.200 bps e o Modbus RTU entre 9,6 e 115,2 kbps. O PROFIBUS PA e o Foundation Fieldbus H1 usam 31,25 kbps, o AS-i fica perto de 167 kbps, o IO-Link chega a 230,4 kbps e o DeviceNet usa 125, 250 ou 500 kbps.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Redes de média e alta velocidade</h2>
+            <p>O CANopen chega a 1 Mbps, o PROFIBUS DP vai até 12 Mbps e o CC-Link clássico alcança 10 Mbps. O PROFINET, o EtherCAT e o Foundation Fieldbus HSE operam normalmente em 100 Mbps, e o PROFINET e o EtherNet/IP podem usar 1 Gbps. O Wi-Fi pode ultrapassar 1 Gbps, e a Ethernet e a fibra óptica chegam a dezenas ou centenas de Gbps.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Distância por segmento em cobre</h2>
+            <p>Nas redes baseadas em Ethernet, o limite padrão é de 100 metros por segmento de par trançado. O AS-i tem o mesmo limite, podendo ser ampliado com repetidores. O IO-Link é o mais restrito, com no máximo 20 metros entre o dispositivo e o mestre, enquanto o RS-485 chega a cerca de 1.200 metros e o PROFIBUS PA a cerca de 1.900 metros.</p><br>
+            <br>
+            <img src="../img/grafico_distancia.png" alt="Gráfico de barras com a distância máxima por segmento de cada rede em cobre"><br>
+        </section><br><br>
+        <section>
+            <h2>Velocidade e distância andam em sentidos opostos</h2>
+            <p>Em várias redes, quanto maior a velocidade, menor a distância permitida. O CANopen alcança cerca de 25 metros a 1 Mbps e até 500 metros em velocidades menores. O DeviceNet vai de 500 metros a 125 kbps até 100 metros a 500 kbps. O PROFIBUS DP chega perto de 1.200 metros em baixa velocidade e encurta conforme acelera, e o CC-Link tem limites que variam com a velocidade configurada, chegando a cerca de 100 metros a 10 Mbps.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Fibra, rádio e redes IP</h2>
+            <p>A fibra multimodo costuma atender centenas de metros e a monomodo chega a dezenas de quilômetros ou mais. No Wi-Fi, o alcance interno gira entre 30 e 100 metros, dependendo de paredes e interferências. O WirelessHART amplia o alcance com dispositivos intermediários, e o MQTT e o OPC UA não têm limite de distância próprio, pois dependem da rede IP onde trafegam.</p><br>
+        </section><br><br>
+        <section>
+            <h2>O que significa ser determinístico</h2>
+            <p>Uma rede é determinística quando é possível prever o tempo máximo que uma mensagem leva para chegar. Isso importa em controle de movimento e processos rápidos, onde um atraso inesperado gera erro. Entre as previsíveis estão o PROFIBUS DP e PA, o EtherCAT, o Foundation Fieldbus, o CC-Link, o AS-i e o IO-Link. Ethernet convencional, Wi-Fi, Modbus RTU, Modbus TCP e MQTT não oferecem essa garantia rígida.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Tempo real com RT, IRT e TSN</h2>
+            <p>As redes Ethernet industriais acrescentam recursos para reduzir a variação de tempo. O PROFINET oferece comunicação em tempo real (RT) e em tempo real isócrono (IRT), para aplicações com sincronização. O EtherNet/IP possui mecanismos de tempo real industrial, e o OPC UA, que sozinho não garante tempo rígido, pode usar o TSN para aplicações determinísticas.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Nível de dispositivos de campo</h2>
+            <p>Na base da automação ficam sensores, atuadores e instrumentos. É a área do AS-i, do IO-Link, do HART, do PROFIBUS PA e do Foundation Fieldbus H1, que priorizam simplicidade e baixo custo por ponto. O DeviceNet e o CANopen também atuam aqui, ligando sensores, atuadores, motores e controladores.</p><br>
+            <br>
+            <img src="../img/piramide_automacao.png" alt="Pirâmide dos níveis da automação: supervisão, controle e dispositivos de campo"><br>
+        </section><br><br>
+        <section>
+            <h2>Nível de controle</h2>
+            <p>Um degrau acima, os controladores precisam trocar dados rapidamente com módulos de entrada e saída e acionamentos. É onde atuam o PROFIBUS DP, o PROFINET, o EtherNet/IP, o EtherCAT e o CC-Link. O EtherCAT se destaca em máquinas automatizadas, robôs e sistemas de controle preciso de movimentos.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Supervisão e integração</h2>
+            <p>No topo, o objetivo é reunir informações de toda a planta e conectá-las a outros sistemas. A Ethernet, o Wi-Fi, o Modbus TCP e o OPC UA são muito usados para supervisão, enquanto o MQTT é indicado para monitoramento e para envio de dados a plataformas em nuvem. Nesse nível, o tempo de resposta é menos crítico do que no controle.</p><br>
+        </section><br><br>
+    </main>
+
+<footer>
+    <small>By Miguel &copy; &trade;</small>
+</footer>
+</body>
+</html>

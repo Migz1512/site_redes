@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Protocolo de Enlace e Acesso ao Meio (MAC)</title>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="../index.html" class="logo">
+             Redes Industriais
+        </a>
+
+        <div class="nav-links">
+            <a href="../index.html">Principal</a>
+            <a href="./estrutura.html">Estrutura e Cabeamento</a>
+            <a href="./interface.html">Interface Elétrica</a>
+            <a href="./protocolo.html">Protocolo de Enlace</a>
+            <a href="./parametros.html">Parâmetros Operacionais</a>
+        </div>
+    </nav>
+</header>
+
+<h1>Protocolo de Enlace e Acesso ao Meio (MAC)</h1><br><br>
+    <main>
+        <section>
+            <h2>Quadro Ethernet e endereço MAC</h2>
+            <p>Na Ethernet, cada equipamento tem um endereço MAC, que serve para identificar quem envia e quem recebe. Os dados viajam em quadros, e cada quadro contém os endereços de origem e destino, o conteúdo transmitido e um campo de verificação de erros por CRC. Esse formato é seguido também quando a Ethernet roda sobre fibra óptica, que por si só não possui protocolo de acesso.</p><br>
+        </section><br><br>
+        <section>
+            <h2>CSMA/CD e CSMA/CA</h2>
+            <p>Nas redes Ethernet antigas e compartilhadas, o CSMA/CD detectava colisões, quando dois equipamentos falavam ao mesmo tempo. Hoje, com switches e comunicação full-duplex, esse método deixou de ser necessário. No Wi-Fi, o CSMA/CA faz o oposto: o dispositivo verifica se o canal está livre antes de transmitir, para evitar que a colisão aconteça.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Modelo mestre-escravo</h2>
+            <p>Aqui, um mestre faz as perguntas e os escravos só respondem quando consultados, então não há disputa pelo meio. Esse é o modelo do Modbus RTU, do PROFIBUS DP, do PROFIBUS PA, do HART e do AS-i. O IO-Link segue uma ideia parecida, chamada mestre-dispositivo, em que o mestre controla a troca com cada sensor ou atuador.</p><br>
+            <br>
+            <img src="../img/mestre_escravo.png" alt="Diagrama mestre-escravo: o mestre pergunta e cada escravo responde"><br>
+        </section><br><br>
+        <section>
+            <h2>Modelo cliente-servidor</h2>
+            <p>O cliente envia uma solicitação e o servidor a processa e devolve o resultado. É o caso do Modbus TCP, cujas mensagens levam um cabeçalho MBAP, o código da função e os dados. O OPC UA também usa esse modelo, e a verificação de erros do Modbus TCP fica por conta dos mecanismos do Ethernet e do TCP.</p><br>
+            <br>
+            <img src="../img/cliente_servidor.png" alt="Diagrama cliente-servidor: requisição do cliente e resposta do servidor"><br>
+        </section><br><br>
+        <section>
+            <h2>Modelo produtor-consumidor</h2>
+            <p>Neste modelo, um equipamento produz uma informação e qualquer outro interessado pode consumi-la, sem precisar perguntar a cada vez. O EtherNet/IP funciona assim e usa o protocolo CIP para as mensagens. O DeviceNet adota o mesmo conceito sobre a tecnologia CAN.</p><br>
+            <br>
+            <img src="../img/produtor_consumidor.png" alt="Diagrama produtor-consumidor: um produtor e três consumidores"><br>
+        </section><br><br>
+        <section>
+            <h2>Publicação e assinatura</h2>
+            <p>No MQTT, quem tem uma informação a publica em um tópico, e quem quer recebê-la se inscreve nesse tópico. Entre os dois fica o broker, um servidor que recebe e distribui as mensagens. Os emissores e os receptores não precisam se conhecer, o que facilita ligar sistemas diferentes. O OPC UA também oferece esse modelo, além do cliente-servidor.</p><br>
+            <br>
+            <img src="../img/publicacao_assinatura.png" alt="Diagrama de publicação e assinatura: publicador, broker e dois assinantes"><br>
+        </section><br><br>
+        <section>
+            <h2>Prioridade por identificador no CAN</h2>
+            <p>No CAN, cada mensagem carrega um identificador, e esse número define a prioridade dela no barramento. Quando dois dispositivos querem transmitir ao mesmo tempo, vence a mensagem de maior prioridade, e a outra espera. Esse mecanismo é herdado pelo DeviceNet e pelo CANopen, e a detecção de erros é própria do CAN.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Horários de transmissão</h2>
+            <p>Algumas redes decidem de antemão quem fala e quando. No Foundation Fieldbus, o LAS, ou Link Active Scheduler, controla os horários de comunicação entre os dispositivos. O WirelessHART organiza as transmissões por horários e canais de rádio, e o CC-Link trabalha com comunicação cíclica entre as estações, coordenada por um controlador.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Quadro que passa pelos dispositivos</h2>
+            <p>O EtherCAT tem um mestre que envia um quadro e esse quadro atravessa os dispositivos em sequência. Cada equipamento lê o que lhe diz respeito e insere suas próprias informações enquanto o quadro passa. Como não é preciso receber, armazenar e reenviar cada mensagem, o atraso é muito menor.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Comunicação cíclica e acíclica</h2>
+            <p>A troca cíclica acontece em intervalos regulares e carrega os dados de processo, como valores de sensores e comandos de atuadores. A acíclica ocorre sob demanda e serve para configuração e diagnóstico. O PROFINET combina as duas, e o IO-Link também separa dados de processo, parâmetros e informações de diagnóstico.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Verificação de erros</h2>
+            <p>Quase todo protocolo inclui algum tipo de conferência para saber se a mensagem chegou íntegra. O CRC é usado na Ethernet, no Modbus RTU e no DeviceNet, e o CAN tem mecanismos próprios de detecção. Em geral, quando um erro é encontrado, a mensagem é descartada e a retransmissão fica a cargo do mestre ou das camadas superiores.</p><br>
+        </section><br><br>
+    </main>
+
+<footer>
+    <small>By Miguel &copy; &trade;</small>
+</footer>
+</body>
+</html>

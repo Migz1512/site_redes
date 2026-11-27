@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Estrutura Física e Cabeamento</title>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="../index.html" class="logo">
+             Redes Industriais
+        </a>
+
+        <div class="nav-links">
+            <a href="../index.html">Principal</a>
+            <a href="./estrutura.html">Estrutura e Cabeamento</a>
+            <a href="./interface.html">Interface Elétrica</a>
+            <a href="./protocolo.html">Protocolo de Enlace</a>
+            <a href="./parametros.html">Parâmetros Operacionais</a>
+        </div>
+    </nav>
+</header>
+
+<h1>Estrutura Física e Cabeamento</h1><br><br>
+    <main>
+        <section>
+            <h2>Topologia em estrela</h2>
+            <p>Na estrela, todos os equipamentos se ligam a um ponto central, que pode ser um switch ou um ponto de acesso. A grande vantagem é o isolamento de falhas: se um cabo se rompe, só o dispositivo ligado a ele perde a comunicação. É a organização típica da Ethernet, do Wi-Fi, do Modbus TCP e do EtherNet/IP, e também aparece no PROFINET e na versão HSE do Foundation Fieldbus.</p><br>
+            <br>
+            <img src="../img/estrela.png" alt="Diagrama da topologia em estrela: seis dispositivos ligados a um switch central"><br>
+        </section><br><br>
+        <section>
+            <h2>Topologia em barramento linear</h2>
+            <p>No barramento, um único cabo percorre a instalação e os equipamentos se conectam a ele, compartilhando o mesmo meio. Gasta-se menos cabo do que na estrela, mas um rompimento pode afetar vários dispositivos. É o modelo do Modbus RTU, do PROFIBUS DP e do CANopen. No DeviceNet, o barramento principal admite derivações, que são pequenos ramais ligados ao tronco.</p><br>
+            <br>
+            <img src="../img/barramento.png" alt="Diagrama da topologia em barramento: cinco dispositivos ligados a um único cabo"><br>
+        </section><br><br>
+        <section>
+            <h2>Topologia em anel</h2>
+            <p>No anel, os dispositivos formam um circuito fechado, e a informação pode seguir nos dois sentidos. Se um trecho falha, os dados contornam o problema pelo outro lado, o que dá redundância à rede. Esse arranjo é aceito pela fibra óptica, pelo PROFINET e pelo EtherCAT, sendo útil em fábricas onde uma parada de rede custa caro.</p><br>
+            <br>
+            <img src="../img/anel.png" alt="Diagrama da topologia em anel: seis dispositivos formando um circuito fechado"><br>
+        </section><br><br>
+        <section>
+            <h2>Topologia em linha e em árvore</h2>
+            <p>Na linha, cada equipamento é ligado ao seguinte, o que dispensa um switch para cada dispositivo e reduz bastante o cabeamento em máquinas compridas. Já a árvore combina troncos e ramificações, como no AS-i, no PROFIBUS PA e no Foundation Fieldbus H1. O EtherCAT e o PROFINET aceitam as duas formas, além de estrela e anel.</p><br>
+            <br>
+            <img src="../img/linha.png" alt="Diagrama da topologia em linha: cinco dispositivos ligados em sequência"><br>
+            <img src="../img/arvore.png" alt="Diagrama da topologia em árvore: um controlador com ramificações"><br>
+        </section><br><br>
+        <section>
+            <h2>Ponto a ponto, multidrop e malha</h2>
+            <p>O IO-Link usa ligação ponto a ponto: cada sensor ou atuador tem o seu cabo até o mestre. O HART também pode operar assim, ou em multidrop, quando vários instrumentos dividem o mesmo par de fios. O WirelessHART segue outra lógica, a da malha, em que cada dispositivo também repassa as mensagens dos vizinhos, criando vários caminhos até o destino.</p><br>
+            <br>
+            <img src="../img/ponto_a_ponto.png" alt="Diagrama de ligação ponto a ponto entre um mestre e quatro dispositivos"><br>
+            <img src="../img/malha.png" alt="Diagrama de rede em malha sem fio com gateway e seis dispositivos"><br>
+        </section><br><br>
+        <section>
+            <h2>Par trançado UTP e STP</h2>
+            <p>No par trançado, os fios são enrolados dois a dois, o que reduz a interferência entre eles e vinda de fora. O UTP não tem blindagem e é comum em redes de escritório, enquanto o STP possui blindagem metálica, indicada para ambientes com muito ruído elétrico. A Ethernet, o Modbus TCP e o EtherNet/IP usam esse cabo, assim como as redes seriais industriais, que costumam exigir a versão blindada.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Cabos próprios de cada rede</h2>
+            <p>Algumas tecnologias têm cabos desenhados para a sua função. O AS-i usa um cabo plano de dois condutores, com formato que impede a ligação invertida e conectores perfurantes, que furam a isolação sem precisar descascar. O IO-Link usa cabos de três ou cinco condutores, e o DeviceNet reúne pares de comunicação e de alimentação no mesmo conjunto.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Fibra monomodo e multimodo</h2>
+            <p>A fibra leva a informação em pulsos de luz por um filamento de vidro ou plástico. A monomodo tem núcleo mais fino e serve para longas distâncias, enquanto a multimodo é usada em trechos mais curtos, como dentro de um prédio ou de uma planta. Por não conduzir eletricidade, é uma boa escolha para ligar áreas com grande diferença de potencial elétrico.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Conectores RJ45 e M12</h2>
+            <p>O RJ45 é o conector clássico da Ethernet e é comum em painéis e em ambientes protegidos. O M12 é redondo, roscado e vedado contra poeira e umidade, o que o torna adequado ao chão de fábrica, onde há vibração e respingos. O PROFINET, o EtherNet/IP e o EtherCAT usam as duas opções, e o IO-Link usa o M12 de forma quase universal.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Conectores DB9, bornes e ópticos</h2>
+            <p>O DB9, de nove pinos, aparece no PROFIBUS DP, no Modbus RTU e no CANopen. Os bornes de parafuso são típicos de instrumentação, como no HART, no Foundation Fieldbus e em parte das redes seriais. Na fibra, os conectores mais comuns são o LC, o SC e o ST, que diferem no tamanho e na forma de encaixe.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Antenas e pontos de acesso</h2>
+            <p>Nas redes sem fio, o cabo é substituído por antenas e pontos de acesso. O Wi-Fi opera em 2,4 GHz, 5 GHz e 6 GHz, e o WirelessHART usa rádio para levar a informação de instrumentos onde puxar cabo seria caro ou inviável. Já o MQTT e o OPC UA não definem um meio próprio e podem usar Ethernet ou Wi-Fi, conforme a instalação.</p><br>
+        </section><br><br>
+    </main>
+
+<footer>
+    <small>By Miguel &copy; &trade;</small>
+</footer>
+</body>
+</html>

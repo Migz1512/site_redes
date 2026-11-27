@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Interface Elétrica e Transmissão de Sinais</title>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="../index.html" class="logo">
+             Redes Industriais
+        </a>
+
+        <div class="nav-links">
+            <a href="../index.html">Principal</a>
+            <a href="./estrutura.html">Estrutura e Cabeamento</a>
+            <a href="./interface.html">Interface Elétrica</a>
+            <a href="./protocolo.html">Protocolo de Enlace</a>
+            <a href="./parametros.html">Parâmetros Operacionais</a>
+        </div>
+    </nav>
+</header>
+
+<h1>Interface Elétrica e Transmissão de Sinais</h1><br><br>
+    <main>
+        <section>
+            <h2>O que é um sinal diferencial</h2>
+            <p>Em vez de usar um fio de sinal e um de referência, a transmissão diferencial envia o mesmo sinal com polaridades opostas em dois fios. O receptor lê a diferença entre eles, de modo que um ruído que atinja os dois fios por igual é cancelado. Essa técnica está no RS-485, no barramento CAN e na Ethernet sobre cobre.</p><br>
+            <br>
+            <img src="../img/sinal_diferencial.png" alt="Gráfico de sinal diferencial: fio A, fio B com polaridade oposta e a diferença entre eles"><br>
+        </section><br><br>
+        <section>
+            <h2>RS-485</h2>
+            <p>O RS-485 é a interface elétrica de duas das redes mais difundidas na indústria, o Modbus RTU e o PROFIBUS DP. Ele transmite sinais diferenciais por um par de fios e permite ligar vários dispositivos no mesmo barramento. A alimentação dos equipamentos costuma ser independente da comunicação.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Barramento CAN</h2>
+            <p>O CAN também usa sinais diferenciais e é a base do DeviceNet e do CANopen. No CANopen, os equipamentos são alimentados separadamente. No DeviceNet, o cabo leva dados e alimentação juntos, o que simplifica a instalação de sensores simples.</p><br>
+        </section><br><br>
+        <section>
+            <h2>4–20 mA com sinal HART</h2>
+            <p>Nos instrumentos analógicos, a medição é representada por uma corrente entre 4 e 20 mA. O HART aproveita esse mesmo cabo e sobrepõe um sinal digital modulado em FSK, sem interromper a leitura analógica. Assim, o instrumento continua funcionando como antes e, ao mesmo tempo, envia parâmetros e diagnósticos.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Padrão MBP</h2>
+            <p>O MBP é a técnica de transmissão do PROFIBUS PA, com velocidade fixa de 31,25 kbps, e o Foundation Fieldbus H1 também trabalha com esse mesmo princípio. Ele transmite dados digitais e energia elétrica pelo mesmo par de fios. Isso reduz a quantidade de cabos e atende bem a instrumentos de campo, como transmissores de pressão e temperatura.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Dados e energia no mesmo cabo</h2>
+            <p>Algumas tecnologias entregam alimentação junto com a comunicação: AS-i, DeviceNet, PROFIBUS PA, Foundation Fieldbus H1 e, opcionalmente, a Ethernet por PoE. Em outras, a alimentação é independente e vem de uma fonte própria, como no Modbus RTU, no PROFIBUS DP, no EtherCAT, no CC-Link e no PROFINET, que tem soluções específicas de alimentação pela infraestrutura.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Luz e rádio como meio de transmissão</h2>
+            <p>A fibra óptica transmite pulsos de luz, por isso não sofre interferência eletromagnética, mas também não leva energia, e os equipamentos precisam de alimentação própria. No Wi-Fi e no WirelessHART, a informação viaja por ondas de rádio. O WirelessHART pode funcionar com baterias, enquanto o Wi-Fi depende de alimentação externa nos dispositivos.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Terminação, blindagem e aterramento</h2>
+            <p>Em barramentos como RS-485 e CAN, os resistores de terminação são colocados nas duas pontas do cabo para evitar reflexões do sinal, que causam falhas na transmissão. A blindagem do cabo e um aterramento adequado protegem contra o ruído de motores e inversores. Esse conjunto de cuidados é recomendado em Modbus RTU, PROFIBUS DP, DeviceNet, CANopen e nas redes Ethernet industriais.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Segurança intrínseca</h2>
+            <p>Em áreas com risco de explosão, os equipamentos precisam limitar a energia que circula no cabo, para que uma faísca não provoque ignição. Essa técnica se chama segurança intrínseca. Como o PROFIBUS PA leva dados e energia no mesmo par, ele pode ser usado em áreas classificadas quando são aplicadas as técnicas adequadas.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Proteção dos dados</h2>
+            <p>A segurança também é uma questão de interface. O Wi-Fi usa criptografia WPA2 e WPA3. O MQTT pode usar TLS e autenticação, e o OPC UA inclui criptografia, certificados digitais e autenticação dos dispositivos. Já as redes seriais antigas não trazem esses recursos, e a proteção depende do isolamento físico da instalação.</p><br>
+        </section><br><br>
+    </main>
+
+<footer>
+    <small>By Miguel &copy; &trade;</small>
+</footer>
+</body>
+</html>

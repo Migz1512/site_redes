@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>ModBus</title>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="../index.html" class="logo">
+             Redes Industriais
+        </a>
+
+        <div class="nav-links">
+            <a href="../index.html">Principal</a>
+            <a href="./estrutura.html">Estrutura e Cabeamento</a>
+            <a href="./interface.html">Interface Elétrica</a>
+            <a href="./protocolo.html">Protocolo de Enlace</a>
+            <a href="./parametros.html">Parâmetros Operacionais</a>
+            <a href="./modbus.html">ModBus</a>
+        </div>
+    </nav>
+</header>
+<h1>Modbus</h1><br><br>
+    <main>
+        <section>
+            <h2>Estrutura Física e Cabeamento</h2>
+            <p>O Modbus RTU utiliza principalmente os padrões RS-485 e RS-232 para comunicação entre equipamentos. No RS-485, é recomendado o uso de cabos de par trançado blindado (STP), com impedância de 120 Ω, que ajudam a reduzir interferências elétricas. <br>
+                Os conectores mais utilizados são os bornes de 2 ou 3 vias (A, B e GND), DB9 e RJ45. No RS-485, a topologia mais comum é o barramento linear (daisy-chain), permitindo conectar vários dispositivos. Sem repetidores, são suportadas até 32 cargas unitárias por segmento e endereços de escravos de 1 a 247. Já o RS-232 utiliza comunicação ponto a ponto.</p><br>
+                <img src="../img/estrutura_fisica.png" alt="">
+        </section><br><br>
+        <section>
+            <h2>Interface Elétrica e Transmissão de Sinais</h2>
+            <p>O RS-485 utiliza transmissão diferencial pelos fios A e B, oferecendo maior resistência a interferências. Sua comunicação normalmente funciona em half-duplex, permitindo que os equipamentos transmitam e recebam dados alternadamente. O RS-232 utiliza sinais referenciados ao terra e é mais indicado para conexões entre dois equipamentos. <br>
+                Para melhorar a comunicação, são utilizados resistores de terminação de 120 Ω nas extremidades do barramento, evitando reflexões de sinal. Também são utilizados resistores de polarização para manter um nível lógico definido quando não há transmissão. <br>
+                O Modbus RTU não fornece alimentação pelo mesmo cabo de dados, exigindo fontes separadas. Cabos blindados, aterramento adequado e isolação galvânica ajudam a proteger os equipamentos contra interferências elétricas.</p><br>
+        </section><br><br>
+        <section>
+            <h2>Protocolo de Enlace e Acesso ao Meio</h2>
+            <p>O Modbus RTU utiliza uma arquitetura mestre-escravo, na qual o mestre inicia as comunicações e os escravos respondem às solicitações. Cada escravo possui um endereço de 1 a 247, enquanto o endereço 0 é utilizado para mensagens broadcast, destinadas a todos os dispositivos. <br>
+                A comunicação utiliza dados binários e intervalos de silêncio para identificar os quadros. O intervalo t3.5 (3,5 tempos de caractere) delimita as mensagens, enquanto o t1.5 (1,5 tempo de caractere) determina o intervalo máximo entre bytes consecutivos. br
+                O quadro Modbus RTU é composto por quatro partes: endereço do escravo, código de função, campo de dados e CRC-16. O CRC-16 verifica se os dados foram transmitidos corretamente, identificando possíveis erros.</p><br>
+            <br>
+        </section><br><br>
+        <section>
+            <h2>Camada de Aplicação</h2>
+            <p>O Modbus organiza as informações em quatro tipos principais de dados: <br>
+
+                <img src="../img/camada_de_aplicação.png" alt=""> <br>
+            Valores maiores, como números de 32 bits e decimais IEEE 754, utilizam dois registradores consecutivos. A ordem dos bytes e das palavras (endianness e word swap) precisa ser configurada corretamente para evitar erros na interpretação. <br>
+            Os principais códigos de função são 0x01, 0x02, 0x03 e 0x04, utilizados para leitura, e 0x05, 0x06, 0x0F e 0x10, utilizados para escrita. <br>
+            Quando ocorre algum problema, o dispositivo envia uma resposta de exceção. Os códigos mais comuns são 01 (função ilegal), 02 (endereço inválido), 03 (valor inválido) e 04 (falha no dispositivo). <br> 
+</p><br>
+            <br>
+        </section><br><br>
+        <section>
+            <h2>Parâmetros Operacionais, Desempenho e Segurança</h2>
+            <p>Para estabelecer a comunicação, os equipamentos precisam utilizar os mesmos parâmetros seriais: 8 bits de dados, paridade (Even, Odd ou None), 1 ou 2 bits de parada e a mesma velocidade de transmissão (Baud Rate). As velocidades comuns incluem 9.600, 19.200, 38.400 e 115.200 bps. <br>
+                No RS-485, a distância pode chegar a aproximadamente 1.200 metros em velocidades mais baixas. Quanto maior a velocidade de transmissão, menor tende a ser o alcance. <br>
+                O protocolo utiliza o método polling, no qual o mestre consulta os escravos em sequência. O tempo dessas consultas determina o ciclo de comunicação. Atrasos podem gerar timeouts e novas tentativas (retries). <br>
+                Na Pirâmide da Automação, o Modbus RTU está relacionado aos níveis de campo e controle, permitindo a comunicação entre sensores, atuadores e CLPs. <br>
+                Em relação à segurança, o protocolo não possui autenticação nem criptografia nativas. Por isso, é importante restringir o acesso físico, separar redes industriais das administrativas e monitorar as comunicações. <br>
+                </p><br>
+            <br>
+        </section><br><br>
+        <section>
+            <h2>Introdução ao Modbus ASCII e Comparativo Técnico</h2>
+            <p>O Modbus ASCII é outra modalidade do protocolo Modbus. Ele transforma cada byte em dois caracteres ASCII hexadecimais, facilitando a visualização das mensagens. <br>
+                Suas mensagens começam com o caractere : e terminam com CR/LF. A verificação de erros utiliza o método LRC (Longitudinal Redundancy Check), e o intervalo entre caracteres pode chegar a 1 segundo. <br>
+            <img src="../img/introducao_ao_modbus.png" alt="">
+            <p>O RTU apresenta maior eficiência porque transmite os dados diretamente em formato binário. Já o ASCII utiliza mais caracteres para representar as mesmas informações, tornando a transmissão menos eficiente.</p>
+            </p><br>
+            <br>
+        </section><br><br>
+        <section>
+            <h2>Estudo de Caso</h2>
+            <p>Para demonstrar o funcionamento do Modbus RTU, considere um mestre solicitando a leitura de dois registradores de um escravo com endereço 1, utilizando a função 0x03 (Read’ Holding Registers). <br>
+                Requisição do mestre: <br>
+                01 03 00 00 00 02 C4 0B <br>
+                Endereço: 01 | Função: 03 | Registrador inicial: 00 00 | Quantidade: 00 02 | CRC: C4 0B <br>
+                Resposta do escravo: <br>
+                Considerando que os registradores possuem os valores 10 e 20: <br>
+                01 03 04 00 0A 00 14 DA 3E <br>
+                Endereço: 01 | Função: 03 | Dados: 00 0A e 00 14 | CRC: DA 3E <br>
+                O mestre recebe os valores 10 e 20 armazenados nos registradores. O CRC-16 verifica se a mensagem chegou corretamente, comparando o resultado calculado com o recebido. <br>
+                </p><br>
+        </section><br><br>
+    </main>
+<footer>
+    <small>By Miguel &copy; &trade;</small>
+</footer>
+</body>
+</html>
